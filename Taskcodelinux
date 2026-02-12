@@ -1,0 +1,75 @@
+Почта № 1
+sudo apt update
+sudo apt install -y openssh-server acl ufw
+
+sudo systemctl enable ssh
+sudo systemctl start ssh
+
+sudo sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
+sudo sed -i 's/^#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
+sudo systemctl restart ssh
+
+for g in finance hr sales management marketing; do
+    sudo groupadd $g 2>/dev/null
+done
+
+sudo useradd -m -G finance,management ruzan && echo "ruzan:ChangeMe123" | sudo chpasswd
+sudo useradd -m -G finance,management,sales hovhannes && echo "hovhannes:ChangeMe123" | sudo chpasswd
+sudo useradd -m -G hr,management tatevik && echo "tatevik:ChangeMe123" | sudo chpasswd
+sudo useradd -m -G hr yelena && echo "yelena:ChangeMe123" | sudo chpasswd
+sudo useradd -m -G sales narine && echo "narine:ChangeMe123" | sudo chpasswd
+sudo useradd -m -G finance,hr,sales,management,marketing ani && echo "ani:ChangeMe123" | sudo chpasswd
+
+sudo mkdir -p /srv/files/{finance,hr,sales,Employee_Contracts,Management,Marketing}
+
+
+sudo chown :finance /srv/files/finance && sudo chmod 770 /srv/files/finance
+sudo chown :hr /srv/files/hr && sudo chmod 770 /srv/files/hr
+sudo chown :sales /srv/files/sales && sudo chmod 770 /srv/files/sales
+
+sudo chown :hr /srv/files/Employee_Contracts && sudo chmod 770 /srv/files/Employee_Contracts
+sudo setfacl -m g:finance:rx /srv/files/Employee_Contracts
+
+sudo chown :management /srv/files/Management && sudo chmod 770 /srv/files/Management
+sudo chown :marketing /srv/files/Marketing && sudo chmod 775 /srv/files/Marketing
+
+
+for u in ruzan hovhannes tatevik yelena narine ani; do
+    sudo usermod -aG marketing $u
+done
+
+sudo setfacl -R -m u:ani:rwx /srv/files
+
+
+sudo ufw allow OpenSSH
+sudo ufw enable
+
+
+echo "- Finance: ruzan, hovhannes"
+echo "- HR: tatevik, yelena"
+echo "- Sales: narine, hovhannes"
+echo "- CEO: ani "
+
+Почта № 2
+
+cd /srv/files/Marketing
+mkdir -p Printable Vector Image Docs
+mv *.pdf Printable/
+mv *.svg *.ai *.cdr Vector/
+mv *.jpg *.gif *.heic Image/
+mv *.doc *.docx *.odt Docs/
+sudo apt update
+sudo apt install inotify-tools
+nano auto_sort.sh
+chmod +x auto_sort.sh
+./auto_sort.sh &
+
+Почта № 3
+
+sudo adduser varda
+sudo usermod -aG sudo varda
+su - varda
+sudo whoami
+
+
+
