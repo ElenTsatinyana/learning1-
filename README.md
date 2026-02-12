@@ -1,5 +1,5 @@
-
-
+You can also see the commands in the TaskCodeLinux.txt file.
+The task requirement is to combine 3 tasks into one at the same time. 
 
 Mail #1 - First Day, First Task
 You'll need to:
